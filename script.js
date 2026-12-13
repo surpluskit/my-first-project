@@ -10,5 +10,7 @@ let clicks = 0;
 // 3. When the button is clicked, run this code
 button.addEventListener("click", function () {
   clicks = clicks + 1;
-  message.textContent = "You clicked " + clicks + " time(s)! 🎉";
+  // Use "click" for exactly 1, "clicks" for everything else
+  const word = clicks === 1 ? "click" : "clicks";
+  message.textContent = clicks + " " + word + " so far.";
 });

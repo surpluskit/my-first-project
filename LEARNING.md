@@ -18,3 +18,8 @@ A place to write down what I learn. One short entry per session is enough.
 ## Entries
 ### Day 1
 - Set up GitHub and my first repository.
+
+### Day 2
+- Restyled the page in **Swiss design**: a 12-column grid, big left-aligned type, black/white + one red accent.
+- In `style.css`, `grid-column: 5 / span 6` means "start at column 5, take up 6 columns".
+- The `:root` variables (like `--red`) let me change a color in one place.

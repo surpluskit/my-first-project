@@ -8,13 +8,37 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>Hello, world! 👋</h1>
-    <p>This is my very first coding project.</p>
+  <!-- The page is laid out on a 12-column grid (see style.css) -->
+  <main class="grid">
+
+    <!-- Small label in the top-left corner -->
+    <header class="meta">
+      <span>No. 01</span>
+      <span>First Coding Project</span>
+    </header>
+
+    <!-- The big headline: the main thing on the page -->
+    <h1 class="headline">Hello,<br>world.</h1>
+
+    <!-- The red bar: Swiss design often uses one strong accent color -->
+    <div class="accent-bar"></div>
+
+    <p class="intro">
+      This is my very first coding project. A web page, built from three
+      files: content, style, and behavior.
+    </p>
 
     <!-- A button. script.js makes it do something when clicked. -->
-    <button id="greet-button">Click me</button>
-    <p id="message"></p>
+    <section class="action">
+      <button id="greet-button">Click me</button>
+      <p id="message">0 clicks so far.</p>
+    </section>
+
+    <footer class="footer">
+      <span>HTML / CSS / JavaScript</span>
+      <span>2026</span>
+    </footer>
+
   </main>
 
   <!-- This line connects the behavior file (what happens on clicks, etc.) -->

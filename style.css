@@ -1,28 +1,136 @@
-/* style.css controls how the page LOOKS. Try changing a color and refreshing! */
+/*
+  style.css controls how the page LOOKS.
 
-body {
-  font-family: system-ui, sans-serif;
-  background: #f4f1ea;
-  color: #222;
-  display: flex;
-  justify-content: center;
-  padding-top: 80px;
+  This page uses "Swiss design" (the International Typographic Style, 1950s):
+  - a strict grid that everything lines up to
+  - one clean sans-serif typeface, left-aligned, never centered
+  - black, white, and a single red accent
+  - big type and lots of empty space
+
+  Try changing a value below and refreshing!
+*/
+
+/* Reusable values ("variables"). Change one here and it changes everywhere. */
+:root {
+  --red: #e30613;
+  --black: #111111;
+  --white: #ffffff;
+  --gap: 24px;
 }
 
-main {
-  text-align: center;
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: var(--white);
+  color: var(--black);
+  line-height: 1.4;
+}
+
+/* The grid: 12 equal columns. Each element below picks which columns it uses. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  row-gap: 48px;
+  max-width: 1200px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 48px var(--gap);
+  align-content: start;
+}
+
+/* Small top label, spread across the full width */
+.meta {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 48px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-top: 3px solid var(--black);
+  padding-top: 12px;
+}
+
+/* The huge headline: starts in column 1, spans 10 columns */
+.headline {
+  grid-column: 1 / span 10;
+  font-size: clamp(4rem, 14vw, 11rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* Red accent bar: columns 1 to 4 */
+.accent-bar {
+  grid-column: 1 / span 4;
+  height: 16px;
+  background: var(--red);
+}
+
+/* Intro text: deliberately placed off-center, in columns 5 to 10 */
+.intro {
+  grid-column: 5 / span 6;
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+
+/* Button area: same columns as the intro, so they line up */
+.action {
+  grid-column: 5 / span 6;
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
 }
 
 button {
-  font-size: 1.1rem;
-  padding: 10px 24px;
-  border: none;
-  border-radius: 8px;
-  background: #3b6ea5;
-  color: white;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 16px 32px;
+  border: 3px solid var(--black);
+  border-radius: 0;          /* Swiss design: sharp corners, no rounding */
+  background: var(--black);
+  color: var(--white);
   cursor: pointer;
 }
 
 button:hover {
-  background: #2c5580;
+  background: var(--red);
+  border-color: var(--red);
+}
+
+#message {
+  font-size: 1rem;
+}
+
+/* Footer pinned along the bottom line */
+.footer {
+  grid-column: 1 / -1;
+  align-self: end;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-top: 1px solid var(--black);
+  padding-top: 12px;
+}
+
+/* On small screens (phones), let text use the full width */
+@media (max-width: 700px) {
+  .intro,
+  .action {
+    grid-column: 1 / -1;
+  }
+  .action {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
