@@ -1,0 +1,28 @@
+/* style.css controls how the page LOOKS. Try changing a color and refreshing! */
+
+body {
+  font-family: system-ui, sans-serif;
+  background: #f4f1ea;
+  color: #222;
+  display: flex;
+  justify-content: center;
+  padding-top: 80px;
+}
+
+main {
+  text-align: center;
+}
+
+button {
+  font-size: 1.1rem;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 8px;
+  background: #3b6ea5;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2c5580;
+}
